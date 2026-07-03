@@ -34,7 +34,27 @@ impl Default for Person {
 // 5. Parse the second element from the split operation into a `u8` as the age.
 // 6. If parsing the age fails, return the default of `Person`.
 impl From<&str> for Person {
-    fn from(s: &str) -> Self {}
+    fn from(s: &str) -> Self {
+        let x:Vec<&str> = s.split(',').collect();
+        
+        if x.len() < 2 || x.len() > 2 {
+            return Person::default();
+        }
+
+        if x[0].is_empty() {
+            return Person::default();
+        }
+
+        let age = match x[1].parse::<u8>() {
+            Ok(age) => age,
+            Err(_) => return Person::default()
+        };
+
+        Person { 
+            name: x[0].to_string(),
+            age 
+        }
+    }
 }
 
 fn main() {
